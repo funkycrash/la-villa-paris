@@ -4,7 +4,7 @@ lang: es
 
 ## Preguntas frecuentes
 
-Aquí encontrará las respuestas a las preguntas más frecuentes. ¿No encuentra la suya? Escríbanos a través del formulario de contacto al final de la página o por correo a contact@la-villa-paris.com.
+Aquí encontrará las respuestas a las preguntas más frecuentes. ¿No encuentra la suya? Escríbanos a través del formulario de contacto al final de la página.
 
 ### ¿Las habitaciones tienen aire acondicionado?
 
