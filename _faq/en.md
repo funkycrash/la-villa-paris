@@ -4,7 +4,7 @@ lang: en
 
 ## Frequently asked questions
 
-Here are the answers to the questions we get asked most often. Can't find yours? Ask us via the contact form at the bottom of the page or by email at contact@la-villa-paris.com.
+Here are the answers to the questions we get asked most often. Can't find yours? Ask us via the contact form at the bottom of the page.
 
 ### Do the rooms have air conditioning?
 
