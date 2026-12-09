@@ -97,3 +97,35 @@ body{padding-top:44px}
 /* #sitedesc a (style.css) transforme tout lien en bouton-bloc de 250px : on l'annule ici */
 #sitedesc .note-avis a{display:inline;width:auto;margin:0}
 #sidebar .note-avis{text-align:left;margin:0 0 2em}
+
+/* ---- Correctifs d'alignement et d'espacement (audit Playwright, déc. 2026) ---- */
+/* Deux lignes de grille qui se suivent : même écart qu'entre les éléments repliés d'une ligne
+   (sinon les champs du formulaire de contact se touchaient et les chambres de l'accueil
+   avaient des écarts inégaux en tablette). ~ et pas + : le champ anti-spam caché
+   se glisse entre deux lignes du formulaire */
+.row~.row{margin-top:calc(var(--g)/2)}
+/* Bouton "Je Réserve" : il est sous le titre, plus à côté ; la marge gauche le décentrait */
+#cta header .button{margin-left:0}
+/* Pied de page : pas de soulignement pointillé ni d'espace fantôme sous les images-liens */
+#footer a:has(>img){border-bottom:0}
+#footer .links a:not([hreflang])>img{display:block;margin:0.75em 0}
+/* Drapeaux : cible tactile confortable (24x21 px avant) */
+#footer .links a[hreflang]{display:inline-block;padding:8px 2px;vertical-align:middle}
+#footer .links a[hreflang]>img{display:block}
+.tel{white-space:nowrap}
+/* Titres sur plusieurs lignes en mobile : interligne resserré */
+@media (max-width:840px){
+#sitedesc h2,header.major h2,#cta header h2{line-height:1.35em}
+}
+@media (max-width:736px){
+header.major h2{font-size:1.75em}
+header.major p{font-size:1.2em}
+#cta header h2{font-size:1.4em}
+}
+/* Vignettes des chambres (accueil) : fichiers de 174 px, ne pas les agrandir (flou en tablette) */
+.box.post .image{max-width:174px}
+.box.post .inner{margin-left:calc(min(30%,174px) + 2em)}
+/* Logo sur une seule ligne jusqu'à 360 px */
+@media (max-width:400px){#header h1 a{font-size:1.25em}}
+/* Accroche de l'accueil : titre centré comme la note et le bouton en dessous */
+#sitedesc{text-align:center}

@@ -2,70 +2,32 @@
 permalink: /404.html
 layout: default
 ---
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 800px;
-    text-align: center;
-    padding: 40px 20px;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: #666;
-  }
-  .error-message {
-    margin: 30px 0;
-    font-size: 1.2em;
-    color: #333;
-  }
-  .navigation-links {
-    margin: 40px 0;
-  }
-  .navigation-links a {
-    display: inline-block;
-    margin: 10px;
-    padding: 12px 24px;
-    background-color: #4CAF50;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-  }
-  .navigation-links a:hover {
-    background-color: #45a049;
-  }
-  .search-suggestion {
-    margin: 30px 0;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-  }
+<style>
+  /* Styles limités à la page d'erreur (avant : .container et h1 globaux cassaient l'en-tête et le pied de page) */
+  .error-page { text-align: center; max-width: 800px; }
+  .error-page .code { font-size: 4em; line-height: 1; letter-spacing: -1px; margin: 0 0 0.5em; color: #666; }
+  .error-page .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75em; margin: 2em 0; }
+  .error-page .links .button { min-width: 0; }
+  .error-page .help { background: #f7f7f7; border-radius: 5px; padding: 1.5em; }
+  .error-page .help > :last-child { margin-bottom: 0; }
 </style>
 
-<div class="container">
-  <h1>404</h1>
-
-  <div class="error-message">
-    <p><strong>Page non trouvée / Page not found</strong></p>
-    <p>La page demandée n'existe pas ou a été déplacée.</p>
-    <p>The requested page does not exist or has been moved.</p>
-  </div>
-
-  <div class="navigation-links">
-    <a href="/">Accueil / Home</a>
-    <a href="/chambres">Chambres / Rooms</a>
-    <a href="/photos">Photos</a>
-    <a href="/reservation">Réservation / Booking</a>
-    <a href="/about/">À propos / About</a>
-  </div>
-
-  <div class="search-suggestion">
+<section class="wrapper style1">
+<div class="container error-page">
+  <h1 class="code">404</h1>
+  <p><strong>Page non trouvée / Page not found</strong></p>
+  <p>La page demandée n'existe pas ou a été déplacée.<br>The requested page does not exist or has been moved.</p>
+  <p class="links">
+    <a class="button" href="/">Accueil / Home</a>
+    <a class="button" href="/chambres">Chambres / Rooms</a>
+    <a class="button" href="/photos">Photos</a>
+    <a class="button" href="/faq">FAQ</a>
+    <a class="button" href="/reservation">Réservation / Booking</a>
+  </p>
+  <div class="help">
     <h3>Vous cherchez quelque chose de spécifique ? / Looking for something specific?</h3>
-    <p>Utilisez notre <a href="/sitemap">plan du site</a> pour naviguer facilement.</p>
-    <p>Use our <a href="/sitemap">sitemap</a> to navigate easily.</p>
+    <p>Contactez-nous, nous vous répondrons rapidement. / Contact us, we will answer quickly.</p>
+    <p><a class="tel" href="tel:+33673623845">+33 6 73 62 38 45</a> · <a href="mailto:contact@la-villa-paris.com">contact@la-villa-paris.com</a></p>
   </div>
 </div>
+</section>

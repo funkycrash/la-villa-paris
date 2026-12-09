@@ -2,91 +2,33 @@
 permalink: /500.html
 layout: default
 ---
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 800px;
-    text-align: center;
-    padding: 40px 20px;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: #d32f2f;
-  }
-  .error-message {
-    margin: 30px 0;
-    font-size: 1.2em;
-    color: #333;
-  }
-  .navigation-links {
-    margin: 40px 0;
-  }
-  .navigation-links a {
-    display: inline-block;
-    margin: 10px;
-    padding: 12px 24px;
-    background-color: #4CAF50;
-    color: white;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.3s;
-  }
-  .navigation-links a:hover {
-    background-color: #45a049;
-  }
-  .contact-info {
-    margin: 30px 0;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 8px;
-  }
-  .retry-button {
-    margin: 20px 0;
-  }
-  .retry-button button {
-    padding: 12px 24px;
-    background-color: #2196F3;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 1em;
-    transition: background-color 0.3s;
-  }
-  .retry-button button:hover {
-    background-color: #1976D2;
-  }
+<style>
+  /* Styles limités à la page d'erreur (avant : .container et h1 globaux cassaient l'en-tête et le pied de page) */
+  .error-page { text-align: center; max-width: 800px; }
+  .error-page .code { font-size: 4em; line-height: 1; letter-spacing: -1px; margin: 0 0 0.5em; color: #d32f2f; }
+  .error-page .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75em; margin: 2em 0; }
+  .error-page .links .button { min-width: 0; }
+  .error-page .help { background: #f7f7f7; border-radius: 5px; padding: 1.5em; }
+  .error-page .help > :last-child { margin-bottom: 0; }
 </style>
 
-<div class="container">
-  <h1>500</h1>
-
-  <div class="error-message">
-    <p><strong>Erreur serveur / Server Error</strong></p>
-    <p>Une erreur s'est produite sur notre serveur. Veuillez réessayer dans quelques instants.</p>
-    <p>An error occurred on our server. Please try again in a few moments.</p>
-  </div>
-
-  <div class="retry-button">
-    <button onclick="window.location.reload()">Réessayer / Retry</button>
-  </div>
-
-  <div class="navigation-links">
-    <a href="/">Accueil / Home</a>
-    <a href="/chambres">Chambres / Rooms</a>
-    <a href="/photos">Photos</a>
-    <a href="/reservation">Réservation / Booking</a>
-    <a href="/about/">À propos / About</a>
-  </div>
-
-  <div class="contact-info">
+<section class="wrapper style1">
+<div class="container error-page">
+  <h1 class="code">500</h1>
+  <p><strong>Erreur serveur / Server Error</strong></p>
+  <p>Une erreur s'est produite sur notre serveur. Veuillez réessayer dans quelques instants.<br>An error occurred on our server. Please try again in a few moments.</p>
+  <p><a class="button alt" href="">Réessayer / Retry</a></p>
+  <p class="links">
+    <a class="button" href="/">Accueil / Home</a>
+    <a class="button" href="/chambres">Chambres / Rooms</a>
+    <a class="button" href="/photos">Photos</a>
+    <a class="button" href="/faq">FAQ</a>
+    <a class="button" href="/reservation">Réservation / Booking</a>
+  </p>
+  <div class="help">
     <h3>Besoin d'aide ? / Need help?</h3>
-    <p>Si le problème persiste, n'hésitez pas à nous contacter.</p>
-    <p>If the problem persists, please don't hesitate to contact us.</p>
-    <p><strong>La Villa Paris</strong> - Bed and breakfast à Paris depuis 2007</p>
+    <p>Si le problème persiste, n'hésitez pas à nous contacter. / If the problem persists, please don't hesitate to contact us.</p>
+    <p><a class="tel" href="tel:+33673623845">+33 6 73 62 38 45</a> · <a href="mailto:contact@la-villa-paris.com">contact@la-villa-paris.com</a></p>
   </div>
-</div> 
+</div>
+</section>
