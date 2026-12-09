@@ -19,6 +19,7 @@ permalink: /llms.txt
 - Name: La Villa Paris (legal name: Pourquoi pas - La Villa Paris)
 - Type: bed and breakfast / guest house (chambres d'hôtes), 5 rooms
 - Address: 33 rue de la Fontaine à Mulard, 75013 Paris, France (13th arrondissement, south-east Paris, Butte aux Cailles area)
+- GPS coordinates: 48.82240, 2.34763 ([Google Maps](https://www.google.com/maps?cid=14936592349835830461))
 - Phone: +33 6 73 62 38 45
 - Email: contact@la-villa-paris.com
 - Website: {{ base }}/ (French, English, German, Spanish, Chinese)
@@ -31,6 +32,7 @@ permalink: /llms.txt
 - Guest ratings (as of {{ site.data.avis.releve }}):{% for s in site.data.avis.sources %} {{ s.note }}/{{ s.sur }} on {{ s.nom }} ({{ s.avis }} reviews){% unless forloop.last %},{% endunless %}{% endfor %}
 {%- endif %}
 - Featured in TV reports by France 24 and ARTE
+- Listings: [Booking.com](https://www.booking.com/hotel/fr/la-villa-paris.html){% for s in site.data.avis.sources %}{% if s.url != "" %}, [{{ s.nom }}]({{ s.url }}){% endif %}{% endfor %}
 
 ## Rooms
 {% for c in chambres %}{% assign cle = c | split: ':' %}{% assign kn = cle[1] %}{% assign kp = cle[1] | append: 'prix' %}{% assign kd = cle[1] | append: 'desc' %}

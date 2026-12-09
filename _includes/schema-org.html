@@ -57,6 +57,11 @@
     "postalCode": "75013",
     "addressCountry": "FR"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 48.82240,
+    "longitude": 2.34763
+  },
   "hasMap": "https://www.google.com/maps?cid=14936592349835830461",
   "amenityFeature": [
     { "@type": "LocationFeatureSpecification", "name": "Climatisation", "value": true },
@@ -70,6 +75,8 @@
     {%- for s in site.data.avis.sources -%}{%- if s.url != "" %}
     "{{ s.url }}",
     {%- endif -%}{%- endfor %}
+    "https://www.booking.com/hotel/fr/la-villa-paris.html",
+    "https://www.google.com/maps?cid=14936592349835830461",
     "https://www.facebook.com/bedandbreakfast.lavillaparis"
   ]
   {%- if page.layout == 'chambres' -%},
