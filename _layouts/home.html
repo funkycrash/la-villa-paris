@@ -10,6 +10,7 @@ layout: default
 
 <header id="sitedesc">
     <h2>La Villa Paris: <em>{{ i18n.description | strip }}</em></h2>
+    {% include note-avis.html %}
     <a href="{{ prefix }}/chambres" class="button">{{ i18n.voir }}</a>
 </header>
 

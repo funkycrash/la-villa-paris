@@ -59,31 +59,10 @@
 	<link rel="preload" as="font" type="font/woff2" href="/fonts/source-sans-pro-400-latin.woff2" crossorigin>
 	{% if page.layout == 'home' %}
 	<link rel="preload" as="image" href="/images/banner-homepage.jpg" />
-	<!-- Fiche établissement pour Google (résultats enrichis) -->
-	<script type="application/ld+json">
-	{
-	  "@context": "https://schema.org",
-	  "@type": "BedAndBreakfast",
-	  "name": "La Villa Paris",
-	  "url": "https://la-villa-paris.com/",
-	  "telephone": "+33673623845",
-	  "email": "contact@la-villa-paris.com",
-	  "image": "https://la-villa-paris.com/images/banner-homepage.jpg",
-	  "numberOfRooms": 5,
-	  "priceRange": "100€-200€",
-	  "address": {
-	    "@type": "PostalAddress",
-	    "streetAddress": "33 rue de la Fontaine à Mulard",
-	    "addressLocality": "Paris",
-	    "postalCode": "75013",
-	    "addressCountry": "FR"
-	  },
-	  "amenityFeature": [
-	    { "@type": "LocationFeatureSpecification", "name": "Climatisation", "value": true },
-	    { "@type": "LocationFeatureSpecification", "name": "WiFi gratuit", "value": true }
-	  ]
-	}
-	</script>
+	{% endif %}
+	{% if page.layout == 'home' or page.layout == 'chambres' %}
+	<!-- Fiche établissement schema.org (Google, IA) -->
+	{% include schema-org.html %}
 	{% endif %}
 
 	<!-- Pré-rendu des pages au survol des liens (Chrome/Edge ; ignoré ailleurs, dont Safari/iPhone) -->

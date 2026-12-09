@@ -89,3 +89,11 @@ body{padding-top:44px}
 @media (max-width:700px){#bed24{height:4900px}}
 @media (max-width:550px){#bed24{height:4400px}}
 @media (max-width:400px){#bed24{height:3900px}}
+
+/* ---- Note des clients (_includes/note-avis.html) ---- */
+.note-avis{text-align:center;color:#474747;margin:0 1em 1.5em}
+.note-avis>span[aria-hidden]{color:#f5cb33}
+.note-source{white-space:nowrap}
+/* #sitedesc a (style.css) transforme tout lien en bouton-bloc de 250px : on l'annule ici */
+#sitedesc .note-avis a{display:inline;width:auto;margin:0}
+#sidebar .note-avis{text-align:left;margin:0 0 2em}

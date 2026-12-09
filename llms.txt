@@ -1,0 +1,52 @@
+---
+layout: null
+permalink: /llms.txt
+---
+{%- comment -%}
+  Résumé du site pour les assistants IA (format https://llmstxt.org), servi à /llms.txt.
+  Généré par Jekyll : les chambres et les prix viennent de _data/i18n/en.json,
+  les notes de _data/avis.yml. Rien à mettre à jour ici quand ces fichiers changent.
+{%- endcomment -%}
+{%- assign en = site.data.i18n.en -%}
+{%- assign base = 'https://la-villa-paris.com' -%}
+{%- assign chambres = "champs:chambrece,concorde:chambreconcorde,bastille:chambrebastille,opera:chambreopera,petiteopera:chambrepetitopera" | split: ',' -%}
+# La Villa Paris
+
+> Family-run bed and breakfast (chambres d'hôtes) in Paris since 2007: 5 air-conditioned rooms, each with a private bathroom, in a 1920s house at 33 rue de la Fontaine à Mulard, 75013 Paris, in a quiet street between the Butte aux Cailles and the Cité universitaire. Breakfast is included in the room price.
+
+## Key facts
+
+- Name: La Villa Paris (legal name: Pourquoi pas - La Villa Paris)
+- Type: bed and breakfast / guest house (chambres d'hôtes), 5 rooms
+- Address: 33 rue de la Fontaine à Mulard, 75013 Paris, France (13th arrondissement, south-east Paris, Butte aux Cailles area)
+- Phone: +33 6 73 62 38 45
+- Email: contact@la-villa-paris.com
+- Website: {{ base }}/ (French, English, German, Spanish, Chinese)
+- Every room: private bathroom with toilet in the room, large bed, individual air conditioning and heating
+- Free Wi-Fi throughout the house and on the terrace
+- Breakfast included: breads and pastries from local bakeries; gluten-free, vegan and organic options on request
+- Getting around: the main sights are 15 to 30 minutes away by metro or bus; easy access from train stations and airports
+- Parking: paid car park a 5-minute walk from the house
+{%- if site.data.avis.sources %}
+- Guest ratings (as of {{ site.data.avis.releve }}):{% for s in site.data.avis.sources %} {{ s.note }}/{{ s.sur }} on {{ s.nom }} ({{ s.avis }} reviews){% unless forloop.last %},{% endunless %}{% endfor %}
+{%- endif %}
+- Featured in TV reports by France 24 and ARTE
+
+## Rooms
+{% for c in chambres %}{% assign cle = c | split: ':' %}{% assign kn = cle[1] %}{% assign kp = cle[1] | append: 'prix' %}{% assign kd = cle[1] | append: 'desc' %}
+- [{{ en[kn] | strip }}]({{ base }}/en/chambres#{{ cle[0] }}): {{ en[kp] | strip }}. {{ en[kd] | strip_html | normalize_whitespace | strip }}
+{%- endfor %}
+
+## Pages
+
+- [Home]({{ base }}/en/): overview of the house, location and breakfast
+- [Rooms]({{ base }}/en/chambres): the 5 rooms with photos and prices
+- [Photos]({{ base }}/en/photos): photos of the house, each room and the awards received
+- [FAQ]({{ base }}/en/faq): air conditioning, Wi-Fi, bathrooms, breakfast, parking, location, contact
+- [Booking]({{ base }}/en/reservation): check availability and send a booking request
+
+## Optional
+
+- [Site in French]({{ base }}/): French version (also available in [German]({{ base }}/de/), [Spanish]({{ base }}/es/) and [Chinese]({{ base }}/zh/))
+- [Map and directions (PDF)]({{ base }}/La_Villa_Paris_Plan_EN.pdf)
+- [Legal notice]({{ base }}/legal)

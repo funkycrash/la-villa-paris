@@ -1,0 +1,114 @@
+{% comment %}
+  Données structurées schema.org (JSON-LD) de l'établissement, incluses par head.html
+  sur l'accueil et la page Chambres de chaque langue. La FAQ a son propre bloc FAQPage
+  (_layouts/faq.html).
+
+  Les prix ne sont PAS recopiés ici : ils sont lus dans _data/i18n/fr.json
+  (clés chambre...prix, ex. "à partir de 190 €"), que l'on met à jour depuis GitHub.
+  Si un texte de prix ne contient plus de "NNN €", la chambre est simplement publiée sans prix.
+
+  Pas d'aggregateRating : la note affichée vient de sites tiers (Kayak, Tripadvisor) et
+  Google interdit de la reprendre en données structurées (voir _includes/note-avis.html).
+{% endcomment %}
+{%- assign lang = page.lang | default: 'fr' -%}
+{%- assign i18n = site.data.i18n[lang] -%}
+{%- assign fr = site.data.i18n.fr -%}
+{%- assign prefix = '' -%}{%- if lang != 'fr' -%}{%- assign prefix = '/' | append: lang -%}{%- endif -%}
+{%- assign base = 'https://la-villa-paris.com' -%}
+{%- comment -%} ancre de la page chambres : clé i18n : fichier image {%- endcomment -%}
+{%- assign chambres = "champs:chambrece:chambre-champs-elysees,concorde:chambreconcorde:chambre-concorde,bastille:chambrebastille:chambre-bastille,opera:chambreopera:chambre-opera,petiteopera:chambrepetitopera:chambre-petitopera" | split: ',' -%}
+{%- assign pmin = 0 -%}{%- assign pmax = 0 -%}
+{%- for c in chambres -%}
+  {%- assign cle = c | split: ':' -%}{%- assign k = cle[1] | append: 'prix' -%}
+  {%- assign p = fr[k] | split: '€' | first | split: ' ' | last | plus: 0 -%}
+  {%- if p > 0 -%}
+    {%- if pmin == 0 or p < pmin -%}{%- assign pmin = p -%}{%- endif -%}
+    {%- if p > pmax -%}{%- assign pmax = p -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BedAndBreakfast",
+  "@id": "{{ base }}/#lavilla",
+  "name": "La Villa Paris",
+  "alternateName": ["La Villa Paris - B&B", "La Villa Paris - Chambres d'hôtes"],
+  "legalName": "Pourquoi pas - La Villa Paris",
+  "description": {{ i18n.description | strip | jsonify }},
+  "url": "{{ base }}{{ prefix }}/",
+  "telephone": "+33673623845",
+  "email": "contact@la-villa-paris.com",
+  "image": [
+    "{{ base }}/images/banner-homepage.jpg",
+    "{{ base }}/images/chambres/chambre-champs-elysees-large.jpg",
+    "{{ base }}/images/chambres/chambre-opera-large.jpg"
+  ],
+  "foundingDate": "2007",
+  "numberOfRooms": 5,
+  {%- if pmax > 0 %}
+  "priceRange": "{{ pmin }} € - {{ pmax }} €",
+  {%- endif %}
+  "currenciesAccepted": "EUR",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "33 rue de la Fontaine à Mulard",
+    "addressLocality": "Paris",
+    "addressRegion": "Île-de-France",
+    "postalCode": "75013",
+    "addressCountry": "FR"
+  },
+  "hasMap": "https://www.google.com/maps?cid=14936592349835830461",
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Climatisation", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "WiFi gratuit", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Petit-déjeuner inclus", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Salle de bain privée dans chaque chambre", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Terrasse", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Petit-déjeuner sans gluten, vegan ou bio sur demande", "value": true }
+  ],
+  "sameAs": [
+    {%- for s in site.data.avis.sources -%}{%- if s.url != "" %}
+    "{{ s.url }}",
+    {%- endif -%}{%- endfor %}
+    "https://www.facebook.com/bedandbreakfast.lavillaparis"
+  ]
+  {%- if page.layout == 'chambres' -%},
+  "containsPlace": [
+    {%- for c in chambres -%}
+    {%- assign cle = c | split: ':' -%}{%- assign kn = cle[1] -%}{%- assign kd = cle[1] | append: 'desc' %}
+    {
+      "@type": "HotelRoom",
+      "@id": "{{ base }}{{ prefix }}/chambres#{{ cle[0] }}",
+      "name": {{ i18n[kn] | strip | jsonify }},
+      "description": {{ i18n[kd] | strip | jsonify }},
+      "image": "{{ base }}/images/chambres/{{ cle[2] }}-large.jpg",
+      "url": "{{ base }}{{ prefix }}/chambres#{{ cle[0] }}"
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "makesOffer": [
+    {%- assign premiere = true -%}
+    {%- for c in chambres -%}
+    {%- assign cle = c | split: ':' -%}{%- assign kn = cle[1] -%}{%- assign k = cle[1] | append: 'prix' -%}
+    {%- assign p = fr[k] | split: '€' | first | split: ' ' | last | plus: 0 -%}
+    {%- if p > 0 -%}{%- unless premiere -%},{%- endunless -%}{%- assign premiere = false %}
+    {
+      "@type": "Offer",
+      "name": {{ i18n[kn] | strip | jsonify }},
+      "description": {{ i18n[k] | strip | jsonify }},
+      "itemOffered": { "@id": "{{ base }}{{ prefix }}/chambres#{{ cle[0] }}" },
+      "url": "{{ base }}{{ prefix }}/reservation",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": {{ p }},
+        "priceCurrency": "EUR",
+        "unitCode": "DAY",
+        "unitText": "nuit, petit-déjeuner et TVA inclus"
+      }
+    }
+    {%- endif -%}
+    {%- endfor %}
+  ]
+  {%- endif %}
+}
+</script>

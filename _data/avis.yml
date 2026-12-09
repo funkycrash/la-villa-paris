@@ -1,0 +1,20 @@
+# Notes des clients publiées sur les sites d'avis.
+# Affichées sur l'accueil et la page Chambres (dans les 5 langues) et reprises dans /llms.txt.
+#
+# Pour mettre à jour : changer les chiffres ci-dessous puis la date "releve".
+#   note : la note telle qu'affichée sur le site d'avis, avec un point (9.7 et pas 9,7)
+#   sur  : la note maximale (10 pour Kayak, 5 pour Tripadvisor)
+#   avis : le nombre d'avis
+#   url  : le lien vers la fiche ; laisser "" si on n'a pas le lien (la note s'affiche sans lien)
+releve: "2026-12-08"
+sources:
+  - nom: Kayak
+    note: 9.7
+    sur: 10
+    avis: 491
+    url: "https://www.kayak.fr/Paris-Hotels-La-Villa-Paris.174573.ksp"
+  - nom: Tripadvisor
+    note: 4.9
+    sur: 5
+    avis: 447
+    url: ""
