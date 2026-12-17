@@ -25,19 +25,19 @@ Prix indicatifs par nuit, TVA comprise : Champs-Élysées à partir de 190 €, 
 ### Les chambres sont-elles climatisées ?
 Oui. Toutes nos chambres sont équipées de la climatisation avec un contrôle individuel de la température dans chaque chambre.
 
-## Quels équipements trouve-t-on dans les chambres ? 
+### Quels équipements trouve-t-on dans les chambres ? 
 Chaque chambre a sa propre salle de bains avec toilettes, un grand lit, le chauffage et la climatisation réglables individuellement, télévision, sèche-cheveux et le wifi gratuit.  La chambre Champs-Élysées dispose d'une baignoire balnéo (jacuzzi) dans une salle de bains en marbre.
 
-## Quelle chambre choisir pour une personne seule ?
+### Quelle chambre choisir pour une personne seule ?
 La chambre Petit Opéra, au rez-de-chaussée avec accès direct à la terrasse, est idéale pour une personne seule. Elle peut accueillir deux personnes pour un court séjour avec peu de bagages.
 
-## Y a-t-il des chambres au rez-de-chaussée ?
+### Y a-t-il des chambres au rez-de-chaussée ?
 Oui, les chambres Opéra et Petit Opéra sont au rez-de-chaussée. Les chambres Champs-Élysées, Concorde et Bastille sont au premier étage.
 
-## La maison a-t-elle un ascenseur ?
+### La maison a-t-elle un ascenseur ?
 Est-elle accessible aux personnes à mobilité réduite ? La maison date des années 1920 et ses escaliers sont étroits. La maison n’a pas d’ascenseur.
 
-## Les chambres sont-elles calmes ?
+### Les chambres sont-elles calmes ?
 Oui. La maison donne sur une petite rue piétonne et calme, et le calme est l'atout que nos hôtes citent le plus souvent dans leurs avis.
 
 ### Le wifi est-il disponible ?
