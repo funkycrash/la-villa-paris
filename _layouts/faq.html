@@ -31,7 +31,7 @@ layout: default
     {%- assign chunks = doc.content | split: '<h3' -%}
     {%- for chunk in chunks offset: 1 -%}
     {%- assign q = chunk | split: '</h3>' | first | split: '>' | last | strip -%}
-    {%- assign a = chunk | split: '</h3>' | last | strip_html | normalize_whitespace | strip -%}
+    {%- assign a = chunk | split: '</h3>' | last | split: '<h2' | first | strip_html | normalize_whitespace | strip -%}
     {
       "@type": "Question",
       "name": {{ q | jsonify }},
