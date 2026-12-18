@@ -5,7 +5,9 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{% case page.layout %}{% when 'chambres' %}{{ i18n.chambres }} - La Villa Paris{% when 'photos' %}Photos - La Villa Paris{% when 'faq' %}FAQ - La Villa Paris{% when 'reservation' %}{{ i18n.reservation }} - La Villa Paris{% when 'legal' %}Mentions légales - La Villa Paris{% when 'merci' %}{{ i18n.thankyou }} - La Villa Paris{% else %}{{ i18n.header | strip }}{% endcase %}</title>
-	<meta name="description" content="{{ i18n.description | strip }}" />
+	<!-- Méta description : ligne "description:" en haut de chaque page (.md) ; sinon texte général de la langue -->
+	{% assign metadesc = page.description | default: i18n.description | strip | escape %}
+	<meta name="description" content="{{ metadesc }}" />
 	<meta name="author" content="La Villa Paris">
 
 	<!-- Favicon -->
@@ -33,7 +35,7 @@
 
 	<!-- Partage sur les réseaux sociaux -->
 	<meta property="og:title" content="{{ i18n.header | strip }}" />
-	<meta property="og:description" content="{{ i18n.description | strip }}" />
+	<meta property="og:description" content="{{ metadesc }}" />
 	<meta property="og:url" content="https://la-villa-paris.com{{ page.url }}" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="La Villa Paris" />
